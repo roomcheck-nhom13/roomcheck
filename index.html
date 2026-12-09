@@ -1,4 +1,293 @@
-else if (!L.length) p = "Bạn chưa dán link tin đăng nào.";
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoomCheck – Kiểm tra phòng trọ thật trước khi đặt cọc</title>
+<style>
+:root{--m:#0f766e;--md:#115e59;--ml:#ccfbf1;--ac:#f59e0b;--t:#1f2937;--mu:#6b7280;--bg:#f8fafc;--ln:#e5e7eb;--ok:#16a34a;--bad:#dc2626;--ask:#d97706}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:var(--bg);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}section{padding:60px 0}
+h1{font-size:2.3rem;line-height:1.25}h2{font-size:1.75rem;text-align:center;margin-bottom:8px}h3{font-size:1.08rem;margin-bottom:6px}
+.sub{color:var(--mu);text-align:center;max-width:720px;margin:0 auto 32px}
+.notice{background:#fef3c7;color:#92400e;font-size:.9rem;text-align:center;padding:8px 16px}
+header{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:50}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:800;font-size:1.35rem;color:var(--m);text-decoration:none}.logo span{color:var(--ac)}
+nav a{margin-left:18px;text-decoration:none;color:var(--t);font-size:.95rem}
+@media(max-width:820px){nav a:not(.btn){display:none}}
+.btn{display:inline-block;background:var(--m);color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--md)}.btn.ghost{background:#fff;color:var(--m);border:2px solid var(--m)}.btn.sm{padding:7px 14px;font-size:.9rem}
+.hero{background:linear-gradient(135deg,#ecfeff,#f0fdf4);padding:66px 0}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.tag{display:inline-block;background:#fff;border:1px solid var(--ml);color:var(--md);padding:4px 12px;border-radius:999px;font-size:.88rem;margin-bottom:14px}
+.hero em{color:var(--m);font-style:normal}.lead{font-size:1.08rem;color:#374151;margin:14px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hc{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,118,110,.12);padding:22px}
+.hc .r{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed var(--ln);font-size:.95rem}
+.pill{font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.ok{background:#dcfce7;color:var(--ok)}.bad{background:#fee2e2;color:var(--bad)}.ask{background:#fef3c7;color:var(--ask)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}h1{font-size:1.85rem}}
+.grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr}}@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:22px}.card p{color:var(--mu);font-size:.95rem}
+.ico{font-size:1.8rem;margin-bottom:6px}.white{background:#fff}
+.ck ul{list-style:none}.ck li{padding:3px 0 3px 24px;position:relative;font-size:.95rem}
+.ck li::before{content:"✔";position:absolute;left:0;color:var(--m);font-weight:700}
+.rp{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:#fff}
+.rph{background:var(--m);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.rpb{padding:22px}.demo{background:#fef3c7;color:#92400e;font-size:.85rem;padding:8px 12px;border-radius:8px;margin-bottom:16px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.ph div{height:110px;border-radius:10px;background:linear-gradient(135deg,#cbd5e1,#94a3b8);display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:.8rem;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{padding:10px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{background:#f1f5f9}.src{display:block;font-size:.78rem;color:var(--mu)}.sc{overflow-x:auto}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:999px;border:1px solid var(--ln);background:#fff;cursor:pointer;font-size:.9rem}
+.tab.on{background:var(--m);color:#fff;border-color:var(--m)}.pn{display:none}.pn.on{display:block}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding:10px 8px;background:var(--ml);border-radius:8px;margin-top:8px}
+.us{background:#f0fdfa;font-weight:600}
+.steps{counter-reset:s}.st{position:relative;padding-top:48px}
+.st::before{counter-increment:s;content:counter(s);position:absolute;top:14px;left:22px;width:28px;height:28px;border-radius:50%;background:var(--m);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.pr{text-align:center}.num{font-size:2rem;font-weight:800;color:var(--m)}
+.pr.hot{border:2px solid var(--m);position:relative}
+.pr.hot::after{content:"Tiết kiệm nhất";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;font-size:.75rem;padding:2px 10px;border-radius:999px}
+.terms li{margin:6px 0 6px 20px}
+.f{margin-bottom:14px}label{font-weight:600;font-size:.95rem;display:block;margin-bottom:5px}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:1rem;font-family:inherit}
+textarea{min-height:90px}.cb label{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}.cb input{margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+.fl{display:grid;grid-template-columns:1.4fr .9fr;gap:24px;align-items:start}@media(max-width:820px){.fl{grid-template-columns:1fr}}
+.est{position:sticky;top:80px}.big{font-size:2rem;font-weight:800;color:var(--m)}
+.est .r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--ln);font-size:.95rem}
+.res{display:none;margin-top:16px;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:14px}
+.res pre{white-space:pre-wrap;font-family:inherit;font-size:.9rem;margin:8px 0}.err{color:var(--bad);font-size:.9rem;margin-top:6px;display:none}
+details{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{font-weight:600;cursor:pointer}details p{margin-top:8px}
+footer{background:#0f172a;color:#cbd5e1;padding:34px 0;font-size:.92rem}footer a{color:#5eead4}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+</style>
+</head>
+<body>
+<div class="notice"><b>Bản thử nghiệm</b> – Dự án khởi nghiệp của sinh viên Trường Đại học Tài chính – Marketing. Yêu cầu chỉ được xác nhận sau khi RoomCheck liên hệ lại qua Zalo.</div>
+
+<header><div class="wrap">
+  <a href="#" class="logo">Room<span>Check</span></a>
+  <nav><a href="#kiem-tra">Kiểm tra gì</a><a href="#bao-cao-mau">Báo cáo mẫu</a><a href="#bang-gia">Bảng giá</a><a href="#hoi-dap">Hỏi đáp</a><a href="#dat" class="btn sm">Gửi link phòng</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="tag">📍 Thử nghiệm quanh cơ sở UFM ở Quận 7 cũ và TP. Thủ Đức</span>
+    <h1>Còn ở quê vẫn biết <em>phòng trọ thật</em> trước khi đặt cọc.</h1>
+    <p class="lead">Bạn gửi link tin đăng. RoomCheck đến tận nơi kiểm tra đúng căn đó, gửi bạn ảnh, video có ghi ngày chụp và bảng kê tổng chi phí mỗi tháng. Bạn chỉ cần lên TP.HCM xem những căn thật sự đáng xem.</p>
+    <div class="cta"><a href="#dat" class="btn">Gửi link phòng cần kiểm tra</a><a href="#bao-cao-mau" class="btn ghost">Xem báo cáo mẫu</a></div>
+  </div>
+  <div class="hc">
+    <b>Tin đăng nói vậy, thực tế ra sao?</b>
+    <div class="r"><span>Diện tích 20 m²</span><span class="pill bad">Thực tế ~16 m²</span></div>
+    <div class="r"><span>Giá thuê 3.000.000đ</span><span class="pill ok">Khớp</span></div>
+    <div class="r"><span>Điện "giá nhà nước"</span><span class="pill bad">3.800đ/kWh</span></div>
+    <div class="r"><span>Phí gửi xe</span><span class="pill ask">Tin đăng không ghi</span></div>
+    <div class="r"><span>Dấu vết ngập nước</span><span class="pill ok">Không thấy</span></div>
+    <p style="font-size:.78rem;color:var(--mu);margin-top:8px">Ví dụ minh họa, không phải phòng có thật.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="grid g4">
+  <div class="card"><div class="ico">📸</div><h3>Ảnh, video có ghi ngày</h3><p>Chụp đúng căn bạn chọn, không cắt ghép, ghi ngày giờ khảo sát.</p></div>
+  <div class="card"><div class="ico">🧾</div><h3>Biết trước tổng chi phí</h3><p>Tách tiền cọc, khoản trả ban đầu và chi phí hằng tháng.</p></div>
+  <div class="card"><div class="ico">🔍</div><h3>Kiểm cả điều tin đăng không nói</h3><p>Ngập nước, độ ồn, hẻm sâu, PCCC, công tơ điện, điều khoản cọc.</p></div>
+  <div class="card"><div class="ico">⚖️</div><h3>Cam kết 3 không</h3><p>Không dẫn khách. Không đàm phán hộ. Không nhận hoa hồng từ chủ trọ.</p></div>
+</div></div></section>
+
+<section class="white"><div class="wrap">
+  <h2>Bạn có đang gặp những chuyện này?</h2>
+  <p class="sub">Tìm trọ từ xa qua nhóm Facebook, Zalo thì nhanh, nhưng khó biết tin nào thật.</p>
+  <div class="grid g2">
+    <div class="card"><div class="ico">🖼️</div><h3>Ảnh đẹp hơn phòng thật</h3><p>Ảnh đã chỉnh, chụp góc rộng, hoặc dùng lại ảnh từ nhiều năm trước.</p></div>
+    <div class="card"><div class="ico">💸</div><h3>Giá rẻ, phụ phí nhiều</h3><p>Điện giá kinh doanh, phí quản lý, gửi xe, wifi mà tin đăng không ghi.</p></div>
+    <div class="card"><div class="ico">🚌</div><h3>Lên thành phố xem phòng rất tốn kém</h3><p>Tiền xe, tiền ở tạm, phụ huynh phải nghỉ việc để đi cùng.</p></div>
+    <div class="card"><div class="ico">⚠️</div><h3>Chuyển cọc trước thì sợ bị lừa</h3><p>Mỗi mùa nhập học đều có các vụ lừa cọc bằng ảnh phòng ảo giá rẻ.</p></div>
+  </div>
+</div></section>
+
+<section id="kiem-tra"><div class="wrap">
+  <h2>RoomCheck kiểm tra những gì?</h2>
+  <p class="sub">Mọi phòng đều được kiểm theo cùng một bộ tiêu chí, nên bạn dễ so sánh nhiều căn. Bạn có thể dặn thêm khi gửi link.</p>
+  <div class="grid g3">
+    <div class="card ck"><div class="ico">🏠</div><h3>Phòng và thiết bị</h3><ul><li>Đúng căn trong tin đăng</li><li>Đo diện tích bằng thước dây</li><li>Cửa, khóa, cửa sổ, thông thoáng</li><li>Ẩm mốc, thấm dột</li><li>Thiết bị đi kèm còn dùng được</li></ul></div>
+    <div class="card ck"><div class="ico">💰</div><h3>Chi phí và hợp đồng</h3><ul><li>Giá thuê, tiền cọc, số tháng cọc</li><li>Giá điện (xem công tơ), giá nước</li><li>Gửi xe, wifi, rác, phí quản lý</li><li>Điều kiện trả cọc khi chuyển đi</li><li>Giờ giấc, quy định chung</li></ul></div>
+    <div class="card ck"><div class="ico">🌧️</div><h3>Khu vực xung quanh</h3><ul><li>Dấu vết ngập nước, hẻm sâu</li><li>Độ ồn lúc khảo sát</li><li>An ninh, camera, chỗ để xe</li><li>Lối thoát hiểm, bình chữa cháy</li><li>Khoảng cách đến trường</li></ul></div>
+  </div>
+</div></section>
+
+<section id="bao-cao-mau" class="white"><div class="wrap">
+  <h2>Báo cáo mẫu</h2>
+  <p class="sub">Bạn nhận báo cáo qua Zalo, mở được trên điện thoại và chuyển được ngay cho phụ huynh.</p>
+  <div class="rp">
+    <div class="rph"><b>BÁO CÁO KIỂM TRA PHÒNG #RC-0001</b><span>Khảo sát lúc 14:20, 10/12/2026</span></div>
+    <div class="rpb">
+      <div class="demo">⚠️ Báo cáo minh họa. Phòng, địa chỉ và số liệu không có thật.</div>
+      <div class="ph"><div>📷 Toàn cảnh · 14:21</div><div>📷 Công tơ điện · 14:26</div><div>🎥 Lối vào hẻm · 14:32</div></div>
+      <div class="tabs"><button class="tab on" data-t="t1">Đối chiếu tin đăng</button><button class="tab" data-t="t2">Tổng chi phí</button><button class="tab" data-t="t3">Cần hỏi lại chủ trọ</button></div>
+      <div class="pn on" id="t1"><div class="sc"><table>
+        <tr><th>Hạng mục</th><th>Tin đăng</th><th>Thực tế</th><th>Kết luận</th></tr>
+        <tr><td>Ảnh</td><td>5 ảnh</td><td>Đúng căn, ảnh chụp trước khi sơn lại<span class="src">Tự quan sát</span></td><td><span class="pill ok">Khớp</span></td></tr>
+        <tr><td>Diện tích</td><td>20 m²</td><td>Khoảng 16 m², kể cả gác<span class="src">Đo bằng thước dây</span></td><td><span class="pill bad">Khác</span></td></tr>
+        <tr><td>Giá điện</td><td>"Giá nhà nước"</td><td>3.800đ/kWh, công tơ riêng<span class="src">Chủ trọ cung cấp, đã xem công tơ</span></td><td><span class="pill bad">Khác</span></td></tr>
+        <tr><td>Ngập nước</td><td>Không đề cập</td><td>Không thấy vệt nước, nền cao hơn hẻm ~30 cm<span class="src">Tự quan sát</span></td><td><span class="pill ok">Ổn</span></td></tr>
+        <tr><td>Độ ồn</td><td>"Yên tĩnh"</td><td>Gần quán ăn, ồn vừa lúc 14h; chưa xem buổi tối<span class="src">Tự quan sát</span></td><td><span class="pill ask">Cần xem thêm</span></td></tr>
+        <tr><td>PCCC</td><td>Không đề cập</td><td>1 bình chữa cháy ở hành lang, có lối thoát sau<span class="src">Tự quan sát</span></td><td><span class="pill ok">Ổn</span></td></tr>
+      </table></div></div>
+      <div class="pn" id="t2"><div class="grid g2">
+        <div><h3>Chuẩn bị khi nhận phòng</h3><table><tr><td>Tiền cọc (1 tháng)</td><td align="right">3.000.000đ</td></tr><tr><td>Tiền thuê tháng đầu</td><td align="right">3.000.000đ</td></tr></table><div class="tot"><span>Tổng</span><span>6.000.000đ</span></div></div>
+        <div><h3>Ước tính mỗi tháng</h3><table><tr><td>Tiền thuê</td><td align="right">3.000.000đ</td></tr><tr><td>Điện (~100 kWh × 3.800đ)</td><td align="right">380.000đ</td></tr><tr><td>Nước</td><td align="right">100.000đ</td></tr><tr><td>Gửi xe</td><td align="right">100.000đ</td></tr><tr><td>Wifi + rác</td><td align="right">120.000đ</td></tr></table><div class="tot"><span>Tổng</span><span>≈ 3.700.000đ</span></div></div>
+      </div></div>
+      <div class="pn" id="t3"><ul class="terms">
+        <li>Chuyển đi trước hạn có được trả cọc không? (Chủ trọ nói "thương lượng", chưa có văn bản.)</li>
+        <li>Giá điện 3.800đ/kWh có ghi vào hợp đồng không?</li>
+        <li>Mấy giờ đóng cổng? Có tính phí khi có khách đến chơi không?</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>So với cách bạn đang làm</h2>
+  <p class="sub">Bảng này giúp bạn tự chọn cách phù hợp.</p>
+  <div class="card sc" style="padding:0"><table>
+    <tr><th></th><th>Tự lên xem</th><th>Nhờ người quen</th><th>Gọi video chủ trọ</th><th class="us">RoomCheck</th></tr>
+    <tr><td><b>Chi phí</b></td><td>Tiền xe, ở tạm</td><td>Miễn phí, phải nhờ vả</td><td>Miễn phí</td><td class="us">70.000–100.000đ/phòng</td></tr>
+    <tr><td><b>Khách quan</b></td><td>Cao</td><td>Tùy người</td><td>Thấp, chủ trọ chọn góc quay</td><td class="us">Bên thứ ba, không nhận hoa hồng</td></tr>
+    <tr><td><b>Theo tiêu chí</b></td><td>Dễ bỏ sót</td><td>Dễ bỏ sót</td><td>Không</td><td class="us">Cùng bộ tiêu chí cho mọi phòng</td></tr>
+    <tr><td><b>Bảng kê chi phí</b></td><td>Tự hỏi, tự ghi</td><td>Ít khi có</td><td>Chủ trọ tự nói</td><td class="us">Có, ghi nguồn từng khoản</td></tr>
+  </table></div>
+</div></section>
+
+<section class="white"><div class="wrap">
+  <h2>Kiểm tra phòng trong 4 bước</h2>
+  <p class="sub">Bạn chỉ thanh toán sau khi chủ trọ đồng ý cho khảo sát và lịch đã được xác nhận.</p>
+  <div class="grid g4 steps">
+    <div class="card st"><h3>Gửi link tin đăng</h3><p>Điền biểu mẫu, dán link và dặn điểm muốn kiểm tra.</p></div>
+    <div class="card st"><h3>Xác nhận lịch và phí</h3><p>RoomCheck liên hệ chủ trọ, rồi báo lịch và phí qua Zalo.</p></div>
+    <div class="card st"><h3>Thanh toán</h3><p>Chuyển khoản hoặc quét QR sau khi lịch được xác nhận.</p></div>
+    <div class="card st"><h3>Nhận báo cáo</h3><p>Nhận link báo cáo qua Zalo trong 24 giờ sau khảo sát.</p></div>
+  </div>
+</div></section>
+
+<section id="bang-gia"><div class="wrap">
+  <h2>Bảng giá công khai</h2>
+  <p class="sub">Khoảng cách tính từ điểm xuất phát của RoomCheck đến phòng cần kiểm tra.</p>
+  <div class="grid g3">
+    <div class="card pr"><h3>1 phòng, trong 5 km</h3><div class="num" id="p1"></div></div>
+    <div class="card pr"><h3>1 phòng, trên 5 km</h3><div class="num" id="p2"></div></div>
+    <div class="card pr hot"><h3>Từ 2 phòng cùng tuyến</h3><div class="num"><span id="p3"></span><small style="font-size:1rem">/phòng</small></div></div>
+  </div>
+  <div class="card" style="margin-top:22px"><h3>Điều khoản</h3><ul class="terms">
+    <li>Chỉ thanh toán sau khi chủ trọ đồng ý và lịch đã được xác nhận.</li>
+    <li>Không khảo sát được đúng căn đã thỏa thuận: không thu phí hoặc hoàn phí.</li>
+    <li>Báo cáo ghi sai: sửa miễn phí.</li>
+    <li>Không gom được tuyến: báo giá từng phòng để bạn đồng ý trước.</li>
+    <li>Báo cáo phản ánh hiện trạng lúc khảo sát, không thay thế hợp đồng thuê.</li>
+  </ul></div>
+</div></section>
+
+<section id="dat" class="white"><div class="wrap">
+  <h2>Gửi link phòng cần kiểm tra</h2>
+  <p class="sub">Phí tạm tính cập nhật ngay khi bạn điền. Yêu cầu chỉ được xác nhận sau khi RoomCheck liên hệ lại qua Zalo.</p>
+  <div class="fl">
+    <form id="fm" class="card" novalidate>
+      <div class="two"><div class="f"><label>Họ tên *</label><input type="text" id="name"></div><div class="f"><label>Số Zalo *</label><input type="tel" id="phone" placeholder="09xxxxxxxx"></div></div>
+      <div class="f"><label>Bạn là</label><select id="who"><option>Tân sinh viên, đang ở tỉnh</option><option>Sinh viên ở TP.HCM, cần chuyển trọ</option><option>Phụ huynh tìm phòng cho con</option><option>Khác</option></select></div>
+      <div class="f"><label>Link tin đăng * <span style="font-weight:400;color:var(--mu)">(mỗi phòng một dòng)</span></label><textarea id="links"></textarea></div>
+      <div class="two">
+        <div class="f"><label>Khoảng cách</label><select id="dist"><option value="near">Trong 5 km</option><option value="far">Trên 5 km</option><option value="unk">Chưa rõ, nhờ RoomCheck báo</option></select></div>
+        <div class="f"><label>Cần báo cáo trước ngày</label><input type="date" id="dl"></div>
+      </div>
+      <div class="f cb"><label><input type="checkbox" id="route"> Các phòng gần nhau, kiểm tra được trong một chuyến</label></div>
+      <div class="f cb"><label style="font-weight:600">Bạn quan tâm nhất</label>
+        <label><input type="checkbox" name="fc" value="Ảnh có đúng phòng"> Ảnh có đúng phòng không</label>
+        <label><input type="checkbox" name="fc" value="Tổng chi phí"> Tổng chi phí mỗi tháng</label>
+        <label><input type="checkbox" name="fc" value="Ngập, ồn"> Ngập nước, tiếng ồn</label>
+        <label><input type="checkbox" name="fc" value="An ninh, PCCC"> An ninh, PCCC</label>
+        <label><input type="checkbox" name="fc" value="Điều khoản cọc"> Điều khoản đặt cọc</label>
+      </div>
+      <div class="f"><label>Dặn thêm</label><textarea id="note"></textarea></div>
+      <div class="f cb"><label><input type="checkbox" id="ok"> Tôi đồng ý cho RoomCheck dùng họ tên, số Zalo và link phòng chỉ để liên hệ và thực hiện yêu cầu này.</label></div>
+      <button class="btn" style="width:100%">Gửi yêu cầu qua Zalo</button>
+      <p class="err" id="err"></p>
+      <div class="res" id="res"><b>✅ Đã soạn và sao chép tin nhắn.</b><p style="font-size:.9rem">Zalo sẽ mở trong tab mới, bạn chỉ cần dán rồi gửi. Nếu Zalo không mở, hãy nhắn số <b class="zl"></b>.</p><pre id="msg"></pre><button type="button" class="btn sm ghost" id="cp">Sao chép lại</button></div>
+    </form>
+    <aside class="card est">
+      <h3>Phí tạm tính</h3>
+      <div class="r"><span>Số phòng</span><span id="eR">0</span></div>
+      <div class="r"><span>Đơn giá</span><span id="eU">–</span></div>
+      <div class="r"><span>Áp dụng</span><span id="eA">–</span></div>
+      <div class="big" id="eT">0đ</div>
+      <p style="font-size:.85rem;color:var(--mu)">Phí chính thức được báo qua Zalo sau khi xác nhận khoảng cách và lịch với chủ trọ.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="hoi-dap"><div class="wrap" style="max-width:820px">
+  <h2 style="margin-bottom:24px">Câu hỏi thường gặp</h2>
+  <details><summary>RoomCheck có phải môi giới không?</summary><p>Không. RoomCheck chỉ khảo sát và cung cấp thông tin về đúng căn bạn chọn; không dẫn khách, không đàm phán giá, không nhận hoa hồng từ chủ trọ.</p></details>
+  <details><summary>Chủ trọ không cho vào xem thì sao?</summary><p>Bạn chỉ trả tiền sau khi chủ trọ đồng ý. Nếu đến nơi không khảo sát được đúng căn, RoomCheck không thu hoặc hoàn phí.</p></details>
+  <details><summary>Bao lâu có báo cáo?</summary><p>Trong 24 giờ sau buổi khảo sát, gửi dạng link qua Zalo.</p></details>
+  <details><summary>Sao biết thông tin nào RoomCheck tự kiểm tra?</summary><p>Mỗi dòng đều ghi nguồn: "Tự quan sát", "Đo bằng thước dây" hoặc "Chủ trọ cung cấp". Thông tin chưa kiểm được nằm ở mục "Cần hỏi lại chủ trọ".</p></details>
+  <details><summary>Báo cáo có bảo đảm tôi không bị lừa?</summary><p>Báo cáo cho biết phòng có thật và đúng tin đăng tại thời điểm khảo sát, nhưng không thay hợp đồng. Bạn vẫn nên đặt cọc khi có biên nhận ghi rõ điều kiện trả cọc.</p></details>
+  <details><summary>Thông tin cá nhân của tôi dùng thế nào?</summary><p>Chỉ để liên hệ và thực hiện yêu cầu; không chia sẻ cho chủ trọ hay bên thứ ba khi chưa có đồng ý của bạn.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b style="color:#fff;font-size:1.1rem">RoomCheck</b><br>Dự án khởi nghiệp của sinh viên Trường Đại học Tài chính – Marketing.<br>Bản thử nghiệm, chưa phải doanh nghiệp đã đăng ký.</div>
+  <div>Zalo: <span class="zl"></span><br>Fanpage: <a id="fb" href="#" target="_blank" rel="noopener">RoomCheck</a></div>
+</div></footer>
+
+<script>
+/* ====== CHỈ CẦN SỬA 3 DÒNG NÀY ====== */
+const ZALO = "0900000000";                              // Số Zalo của nhóm, viết liền
+const FANPAGE = "https://www.facebook.com/";             // Link fanpage RoomCheck
+const PRICE = { near: 70000, far: 100000, combo: 50000 }; // Bảng giá (đồng)
+/* ===================================== */
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("vi-VN") + "đ";
+document.querySelectorAll(".zl").forEach(e => e.textContent = ZALO);
+$("fb").href = FANPAGE;
+$("p1").textContent = fmt(PRICE.near); $("p2").textContent = fmt(PRICE.far); $("p3").textContent = fmt(PRICE.combo);
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab,.pn").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); $(b.dataset.t).classList.add("on");
+});
+
+const links = () => $("links").value.split("\n").map(s => s.trim()).filter(Boolean);
+function calc() {
+  const n = links().length, d = $("dist").value, combo = $("route").checked && n >= 2;
+  let u, a;
+  if (combo) { u = PRICE.combo; a = "Gói cùng tuyến"; }
+  else if (d === "far") { u = PRICE.far; a = "Lẻ, trên 5 km"; }
+  else { u = PRICE.near; a = d === "near" ? "Lẻ, trong 5 km" : "Tạm tính giá trong 5 km"; }
+  $("eR").textContent = n; $("eU").textContent = n ? fmt(u) + "/phòng" : "–"; $("eA").textContent = n ? a : "–";
+  $("eT").textContent = (d === "unk" && !combo && n ? "từ " : "") + fmt(u * n);
+  return { n, u, a, t: u * n };
+}
+["links", "dist", "route"].forEach(id => { $(id).oninput = calc; $(id).onchange = calc; });
+calc();
+
+function copy(t) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(() => old(t));
+  old(t);
+}
+function old(t) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); }
+
+let msg = "";
+$("fm").onsubmit = e => {
+  e.preventDefault();
+  const name = $("name").value.trim(), phone = $("phone").value.replace(/\s/g, ""), L = links();
+  let p = "";
+  if (!name) p = "Bạn chưa điền họ tên.";
+  else if (!/^0\d{9}$/.test(phone)) p = "Số Zalo cần 10 chữ số, bắt đầu bằng 0.";
+  else if (!L.length) p = "Bạn chưa dán link tin đăng nào.";
   else if (!$("ok").checked) p = "Bạn cần đồng ý cho RoomCheck dùng thông tin để liên hệ.";
   $("err").textContent = p; $("err").style.display = p ? "block" : "none";
   if (p) return;
