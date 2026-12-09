@@ -1,0 +1,25 @@
+else if (!L.length) p = "Bạn chưa dán link tin đăng nào.";
+  else if (!$("ok").checked) p = "Bạn cần đồng ý cho RoomCheck dùng thông tin để liên hệ.";
+  $("err").textContent = p; $("err").style.display = p ? "block" : "none";
+  if (p) return;
+  const c = calc(), fc = [...document.querySelectorAll('input[name="fc"]:checked')].map(x => x.value);
+  const dl = $("dl").value ? $("dl").value.split("-").reverse().join("/") : "Chưa chọn";
+  msg = `[ROOMCHECK] YÊU CẦU KIỂM TRA PHÒNG
+Họ tên: ${name}
+Zalo: ${phone}
+Tôi là: ${$("who").value}
+Số phòng: ${c.n}
+${L.map((l, i) => `  ${i + 1}. ${l}`).join("\n")}
+Khoảng cách: ${$("dist").selectedOptions[0].text}
+Cùng tuyến: ${$("route").checked ? "Có" : "Không"}
+Cần trước ngày: ${dl}
+Quan tâm: ${fc.join(", ") || "Không chọn"}
+Dặn thêm: ${$("note").value.trim() || "Không"}
+Phí tạm tính: ${fmt(c.t)} (${c.a})`;
+  $("msg").textContent = msg; $("res").style.display = "block";
+  copy(msg); window.open("https://zalo.me/" + ZALO, "_blank");
+};
+$("cp").onclick = () => { copy(msg); $("cp").textContent = "Đã sao chép ✓"; setTimeout(() => $("cp").textContent = "Sao chép lại", 1500); };
+</script>
+</body>
+</html>
