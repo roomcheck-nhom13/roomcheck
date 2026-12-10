@@ -6,152 +6,169 @@
 <title>RoomCheck – Kiểm tra phòng trọ thật trước khi đặt cọc</title>
 <meta name="description" content="Gửi link tin đăng, RoomCheck đến tận nơi kiểm tra đúng căn phòng, gửi ảnh, video có ghi ngày và bảng kê tổng chi phí. Dự án sinh viên UFM.">
 <style>
-:root{--m:#0f766e;--md:#115e59;--ms:#e6f4f2;--ac:#f59e0b;--blue:#0084ff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#f8fafc;--ok:#15803d;--warn:#92400e;--bad:#b91c1c;--round:14px;--shadow:0 6px 24px rgba(15,23,42,.08)}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
-a{color:var(--m)}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
-h1,h2,h3{line-height:1.25;margin:0 0 .5em}
-h2{font-size:clamp(1.5rem,3vw,2rem)}
-h3{font-size:1.1rem}
-p{margin:0 0 1em}
-.wrap{width:min(1120px,92%);margin-inline:auto}
-.sec{padding:64px 0}
-.alt{background:var(--bg)}
-.head{text-align:center;max-width:700px;margin:0 auto 36px}
-.head p,.muted{color:var(--muted)}
-.muted{font-size:.9rem}
-.eyebrow{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin-bottom:8px}
-.notice,.note{background:#fef3c7;color:#78350f}
-.notice{text-align:center;padding:8px 14px;font-size:.88rem}
-.note{margin-top:24px;border-radius:10px;padding:16px 20px;font-size:.93rem}
-.note ul{margin:6px 0 0;padding-left:20px}
-.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-.hd .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{display:inline-flex;align-items:center;font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none}
-.logo b{color:var(--m)}
-.logo-mark{display:grid;place-items:center;width:32px;height:32px;margin-right:8px;border-radius:9px;background:var(--m);color:white}
-.nav{display:flex;align-items:center;gap:22px}
-.nav a:not(.btn){color:var(--ink);text-decoration:none;font-size:.95rem}
-.nav a:not(.btn):hover{color:var(--m)}
-.toggle{display:none;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;border:2px solid var(--m);background:var(--m);color:white;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--md);border-color:var(--md)}
-.btn.ghost{background:#fff;color:var(--m)}
-.btn.ghost:hover{background:var(--ms);border-color:var(--m)}
-.btn.chat{background:#0074df;border-color:#0074df}
-.btn.chat:hover{background:#005eb8;border-color:#005eb8}
-.btn.small{padding:8px 16px;font-size:.9rem}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.hero{padding:72px 0 56px;background:linear-gradient(160deg,var(--ms),#fff 70%)}
-.hero .wrap,.two,.form-grid{display:grid;gap:32px;grid-template-columns:1fr 1fr;align-items:center}
-.hero .wrap{grid-template-columns:1.15fr .85fr;gap:48px}
-.hero h1{font-size:clamp(1.9rem,4.5vw,3rem)}
-.hero h1 em{font-style:normal;color:var(--m)}
-.lead{font-size:1.1rem;max-width:560px}
-.badges{display:flex;gap:8px 18px;flex-wrap:wrap;list-style:none;padding:0;margin:22px 0 0;color:var(--muted);font-size:.93rem}
-.badges li::before{content:"✔ ";color:var(--ok);font-weight:800}
-.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--round);padding:24px}
-.card p:last-child{margin-bottom:0}
-.sample,.form-panel,.report{box-shadow:var(--shadow)}
-.sample .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
-.grid{display:grid;gap:20px}
-.grid>* ,.two>* ,.hero .wrap>* ,.form-grid>*{min-width:0}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.icon{font-size:1.7rem;margin-bottom:8px}
-.check{list-style:none;padding:0;margin:0}
-.check li{position:relative;padding:6px 0 6px 32px}
-.check li::before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ms);color:var(--m);font-weight:800;font-size:.8rem}
-.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
-.good{background:#dcfce7;color:var(--ok)}
-.warn{background:#fef3c7;color:var(--warn)}
-.bad{background:#fee2e2;color:var(--bad)}
-.info{background:#e0e7ff;color:#3730a3}
-.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:.93rem;background:white}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-th{background:var(--bg)}
-.money{text-align:right;white-space:nowrap}
-.total td,.our{background:var(--ms);font-weight:700}
-.src{display:block;color:var(--muted);font-size:.78rem}
-.steps{counter-reset:step}
-.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border-radius:50%;background:var(--m);color:white;font-weight:800}
-.pack{position:relative;display:flex;flex-direction:column}
-.pack ul{flex:1}
-.pack.hot{border:2px solid var(--m);box-shadow:var(--shadow)}
-.ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:3px 14px;border-radius:999px;background:var(--ac);color:#422006;font-size:.78rem;font-weight:800;white-space:nowrap}
-.price{font-size:2rem;font-weight:800;color:var(--m)}
-.price small{font-size:.9rem;color:var(--muted);font-weight:500}
-.form-grid{grid-template-columns:.8fr 1.2fr;align-items:start}
-.side .card+.card{margin-top:16px}
-.form-panel{padding:28px}
-.field{margin-bottom:18px}
-.field-title,.field>label:not(.check-label){display:block;font-weight:650;margin-bottom:6px}
-.hint{color:var(--muted);font-size:.85rem;font-weight:400}
-.req{color:var(--bad)}
-input[type="text"],input[type="tel"],input[type="url"],input[type="date"],select,textarea{width:100%;min-width:0;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
-textarea{min-height:90px;resize:vertical}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.link-row{display:flex;gap:8px;margin-bottom:8px}
-.remove,.add{cursor:pointer;font:inherit;color:var(--m);background:white}
-.remove{flex:0 0 42px;border:1px solid var(--line);border-radius:10px;font-size:1.25rem}
-.add{border:0;padding:4px 0;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd5e1;border-radius:999px;padding:5px 11px;font-size:.9rem;cursor:pointer}
-.chips label:has(input:checked){background:var(--ms);border-color:var(--m)}
-input[type="checkbox"]{accent-color:var(--m)}
-.check-label{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;cursor:pointer}
-.check-label input{margin-top:4px;width:18px;height:18px;flex:0 0 18px}
-.estimate,.error,.tip{padding:12px 14px;border-radius:10px;margin-bottom:18px;font-size:.92rem}
-.estimate{background:var(--ms);color:var(--md)}
-.error{background:#fee2e2;color:var(--bad);font-weight:700}
-.tip{background:#eff6ff;color:#1e3a8a}
-textarea.message{min-height:220px;background:#0f172a;color:#e2e8f0;margin-bottom:12px;font-size:.9rem}
-.faq,.policy{max-width:820px;margin:auto}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 20px;margin-bottom:12px}
-.faq summary{cursor:pointer;font-weight:650;padding:14px 0}
-.faq details p{color:#4b5563}
-.footer{background:#0f172a;color:#cbd5e1;padding:44px 0 24px;font-size:.93rem}
-.footer a{color:#e2e8f0}
-.footer .logo{color:white}
-.footer .logo b{color:#5eead4}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
-.footer ul{list-style:none;padding:0;margin:0}
-.footer li{margin-bottom:6px}
-.copyright{border-top:1px solid #334155;margin-top:28px;padding-top:18px;color:#94a3b8}
-.float-chat{position:fixed;right:18px;bottom:18px;z-index:25;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#0074df;color:white;box-shadow:0 6px 18px rgba(0,116,223,.4)}
-.float-chat svg{width:30px;height:30px}
-.report-page{background:var(--bg);padding:40px 0 64px}
-.report{max-width:960px;margin:auto;padding:clamp(20px,4vw,44px)}
-.report h1{font-size:clamp(1.4rem,3vw,1.9rem)}
-.report h2{font-size:1.25rem;margin-top:32px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.report-top{border-bottom:2px solid var(--m);padding-bottom:18px;margin-bottom:24px}
-.verdict{background:var(--ms);border-left:5px solid var(--m);border-radius:10px;padding:16px 20px}
-.verdict p{margin:0}
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.photos figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.photos .image{aspect-ratio:4/3;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#eef2f7,#eef2f7 10px,#e5eaf1 10px,#e5eaf1 20px);font-size:2rem}
-.photos figcaption{font-size:.82rem;padding:8px 10px}
-.disclaimer{padding:14px 18px;margin:28px 0;background:var(--bg);border-radius:10px;font-size:.9rem}
-.policy h2{font-size:1.2rem;margin-top:28px}
-@media(max-width:960px){.hero .wrap,.form-grid,.two{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
-@media(max-width:760px){.toggle{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:0 0 12px 12px;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px}.nav.open{display:flex}.nav a:not(.btn){padding:11px 0;border-bottom:1px solid var(--line)}.nav .btn{margin:12px 0 6px}.sec{padding:48px 0}.fields,.g2{grid-template-columns:1fr}.fields{gap:0}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.form-panel{padding:20px}}
-@media(max-width:480px){.g4{grid-template-columns:1fr}.row .btn{width:100%}}
-@media print{.hd,.footer,.float-chat,.no-print,.notice{display:none!important}.report-page{background:#fff;padding:0}.report{box-shadow:none;border:0}.wrap{width:100%}}
+:root {
+  --green:#0f766e; --dark:#115e59; --mint:#e6f4f2;
+  --blue:#006dcc; --text:#1f2937; --muted:#5b6574;
+  --line:#e2e8f0; --bg:#f8fafc; --radius:14px;
+  --shadow:0 6px 24px rgba(15,23,42,.08);
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+html {scroll-behavior:smooth;scroll-padding-top:84px}
+body {margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);background:white}
+a {color:var(--green)}
+:focus-visible {outline:3px solid #2563eb;outline-offset:3px}
+h1,h2,h3 {line-height:1.25;margin:0 0 .55em}
+h1 {font-size:clamp(1.9rem,4.5vw,3rem)}
+h2 {font-size:clamp(1.5rem,3vw,2rem)}
+h3 {font-size:1.1rem}
+p {margin:0 0 1em}
+.wrap {width:min(1120px,92%);margin:auto}
+.section {padding:64px 0}
+.alt {background:var(--bg)}
+.heading {max-width:720px;margin:0 auto 32px;text-align:center}
+.muted,.heading p {color:var(--muted)}
+.muted {font-size:.9rem}
+.label-top {display:inline-block;margin-bottom:8px;font-size:.8rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--green)}
+.notice,.note {background:#fef3c7;color:#78350f}
+.notice {padding:8px 14px;text-align:center;font-size:.88rem}
+.note {padding:16px 20px;margin-top:24px;border-radius:10px}
+.note ul {margin:6px 0 0;padding-left:22px}
+.header {position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.header .wrap {position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo {display:inline-flex;align-items:center;text-decoration:none;color:var(--text);font-size:1.3rem;font-weight:800}
+.logo b {color:var(--green)}
+.logo-mark {display:grid;place-items:center;width:32px;height:32px;margin-right:8px;border-radius:9px;background:var(--green);color:#fff}
+.nav {display:flex;align-items:center;gap:20px}
+.nav a:not(.btn) {color:var(--text);text-decoration:none}
+.menu {display:none;border:0;background:none;color:var(--text);font-size:1.6rem;cursor:pointer}
+.btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border:2px solid var(--green);border-radius:999px;background:var(--green);color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.btn:hover {background:var(--dark);border-color:var(--dark)}
+.btn.outline {background:white;color:var(--green)}
+.btn.outline:hover {background:var(--mint);border-color:var(--green)}
+.btn.chat {background:var(--blue);border-color:var(--blue)}
+.btn.chat:hover {background:#0058a5;border-color:#0058a5}
+.btn.small {padding:7px 16px;font-size:.9rem}
+.row {display:flex;flex-wrap:wrap;gap:12px}
+.hero {padding:72px 0 56px;background:linear-gradient(155deg,var(--mint),white 72%)}
+.hero em {color:var(--green);font-style:normal}
+.lead {font-size:1.1rem;max-width:560px}
+.badges {display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.93rem}
+.badges li::before {content:"✓ ";color:#15803d;font-weight:800}
+.grid {display:grid;gap:20px}
+.g2 {grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3 {grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4 {grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero-grid,.two,.form-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero-grid {grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px}
+.card {min-width:0;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.card p:last-child {margin-bottom:0}
+.sample,.form-panel,.report {box-shadow:var(--shadow)}
+.sample-row {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.icon {font-size:1.7rem;margin-bottom:8px}
+.check {list-style:none;padding:0;margin:0}
+.check li {position:relative;padding:6px 0 6px 30px}
+.check li::before {content:"✓";position:absolute;left:0;top:8px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--mint);color:var(--green);font-size:.8rem;font-weight:800}
+.tag {display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700}
+.good {background:#dcfce7;color:#166534}
+.warn {background:#fef3c7;color:#92400e}
+.bad {background:#fee2e2;color:#991b1b}
+.info {background:#e0e7ff;color:#3730a3}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;background:#fff;font-size:.93rem}
+th,td {padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th {background:var(--bg)}
+.money {text-align:right;white-space:nowrap}
+.total td,.our {background:var(--mint);font-weight:700}
+.source {display:block;color:var(--muted);font-size:.78rem}
+.steps {counter-reset:step}
+.step::before {counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border-radius:50%;background:var(--green);color:white;font-weight:800}
+.pack {position:relative;display:flex;flex-direction:column}
+.pack ul {flex:1;margin:12px 0 20px}
+.pack.hot {border:2px solid var(--green);box-shadow:var(--shadow)}
+.ribbon {position:absolute;top:-13px;left:50%;transform:translateX(-50%);border-radius:999px;padding:3px 14px;background:#f59e0b;color:#422006;white-space:nowrap;font-size:.78rem;font-weight:800}
+.price {font-size:2rem;font-weight:800;color:var(--green)}
+.price small {font-size:.9rem;color:var(--muted);font-weight:500}
+.form-grid {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
+.side .card+.card {margin-top:16px}
+.field {margin-bottom:16px}
+.field-title {display:block;margin-bottom:6px;font-weight:650}
+.required {color:#b91c1c}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+input[type="text"],input[type="tel"],input[type="url"],input[type="date"],select,textarea {width:100%;min-width:0;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:white;color:var(--text);font:inherit}
+textarea {min-height:90px;resize:vertical}
+.link-row {display:flex;gap:8px;margin-bottom:8px}
+.add,.remove {background:white;color:var(--green);font:inherit;cursor:pointer}
+.add {border:0;padding:4px 0;font-weight:700}
+.remove {flex:0 0 42px;border:1px solid var(--line);border-radius:10px;font-size:1.3rem}
+input[type="checkbox"] {accent-color:var(--green)}
+.check-label {display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.check-label input {flex:0 0 18px;width:18px;height:18px;margin-top:4px}
+.chips {display:flex;flex-wrap:wrap;gap:8px}
+.chips label {display:flex;align-items:center;gap:5px;padding:5px 11px;border:1px solid #cbd5e1;border-radius:999px;font-size:.9rem;cursor:pointer}
+.chips label:has(input:checked) {background:var(--mint);border-color:var(--green)}
+.estimate,.error,.tip {margin-bottom:16px;padding:12px 14px;border-radius:10px;font-size:.92rem}
+.estimate {background:var(--mint);color:var(--dark)}
+.error {background:#fee2e2;color:#991b1b;font-weight:700}
+.tip {background:#eff6ff;color:#1e3a8a}
+textarea.message {min-height:220px;margin-bottom:12px;background:#0f172a;color:#e2e8f0;font-size:.9rem}
+.faq,.policy {max-width:820px;margin:auto}
+.faq details {padding:0 18px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px}
+.faq summary {padding:13px 0;font-weight:650;cursor:pointer}
+.footer {padding:40px 0 22px;background:#0f172a;color:#cbd5e1;font-size:.93rem}
+.footer a {color:#e2e8f0}
+.footer .logo b {color:#5eead4}
+.footer-grid {display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.footer ul {margin:0;padding:0;list-style:none}
+.footer li {margin-bottom:6px}
+.copyright {margin-top:24px;padding-top:16px;border-top:1px solid #334155;color:#94a3b8}
+.float-chat {position:fixed;right:18px;bottom:18px;z-index:15;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;text-decoration:none;font-size:1.65rem;box-shadow:0 6px 18px #0074df66}
+.report-page {padding:40px 0 60px;background:var(--bg)}
+.report {max-width:960px;margin:auto;padding:clamp(20px,4vw,44px)}
+.report h1 {font-size:clamp(1.45rem,3vw,2rem)}
+.report h2,.policy h2 {margin-top:28px;font-size:1.2rem}
+.report-top {margin-bottom:22px;padding-bottom:16px;border-bottom:2px solid var(--green)}
+.verdict {padding:16px 20px;border-left:5px solid var(--green);border-radius:10px;background:var(--mint)}
+.verdict p {margin:0}
+.photos {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.photos figure {margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.photos .image {display:grid;place-items:center;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#eef2f7,#eef2f7 10px,#e5eaf1 10px,#e5eaf1 20px);font-size:2rem}
+.photos figcaption {padding:8px 10px;font-size:.82rem}
+.disclaimer {margin:24px 0;padding:14px 18px;border-radius:10px;background:var(--bg);font-size:.9rem}
+@media(max-width:960px) {
+  .hero-grid,.two,.form-grid,.g3,.footer-grid {grid-template-columns:minmax(0,1fr)}
+  .g4 {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  .menu {display:block}
+  .nav {display:none;position:absolute;top:100%;left:0;right:0;padding:12px 16px;flex-direction:column;align-items:stretch;gap:10px;background:#fff;border:1px solid var(--line);border-radius:0 0 12px 12px}
+  .nav.open {display:flex}
+  .section {padding:46px 0}
+  .fields,.g2 {grid-template-columns:minmax(0,1fr)}
+  .fields {gap:0}
+  .photos {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px) {
+  .g4 {grid-template-columns:minmax(0,1fr)}
+  .row .btn {width:100%}
+}
+@media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+@media print {
+  .header,.footer,.float-chat,.no-print,.notice {display:none!important}
+  .report-page {padding:0;background:white}
+  .report {border:0;box-shadow:none}
+  .wrap {width:100%}
+}
 </style>
 </head>
-
 <body>
+
 <div class="notice"><b>Bản thử nghiệm</b> – Dự án khởi nghiệp của sinh viên Trường Đại học Tài chính – Marketing. Yêu cầu chỉ được xác nhận sau khi RoomCheck trả lời tin nhắn trên fanpage.</div>
 
-<header class="hd">
+<header class="header">
   <div class="wrap">
     <a class="logo" href="#trang-chu"><span class="logo-mark" aria-hidden="true">✓</span>Room<b>Check</b></a>
-    <button class="toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <button class="menu" id="menu" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">☰</button>
     <nav class="nav" id="nav" aria-label="Điều hướng chính">
       <a href="#kiem-tra">Kiểm tra gì</a>
       <a href="#bao-cao-mau">Báo cáo mẫu</a>
@@ -162,17 +179,636 @@ textarea.message{min-height:220px;background:#0f172a;color:#e2e8f0;margin-bottom
   </div>
 </header>
 
-<main data-page="home" id="trang-chu">
+<main id="trang-chu" data-page="home">
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">📍 Thử nghiệm quanh UFM · Quận 7 cũ và TP. Thủ Đức</span>
+        <span class="label-top">📍 Thử nghiệm quanh UFM · Quận 7 cũ và TP. Thủ Đức</span>
         <h1>Còn ở quê vẫn biết <em>phòng trọ thật</em> trước khi đặt cọc</h1>
         <p class="lead">Bạn gửi link tin đăng. RoomCheck đến tận nơi kiểm tra đúng căn đó, gửi bạn ảnh, video có ghi ngày chụp và bảng kê tổng chi phí mỗi tháng. Bạn chỉ cần lên TP.HCM xem những căn thật sự đáng xem.</p>
-        <div class="row"><a class="btn" href="#dat">Gửi link phòng cần kiểm tra</a><a class="btn ghost" href="#bao-cao-mau">Xem báo cáo mẫu</a></div>
-        <ul class="badges"><li>Từ <span data-price="min">50.000đ</span>/phòng</li><li>Không môi giới, không nhận hoa hồng</li><li>Xác nhận qua tin nhắn fanpage</li></ul>
+        <div class="row">
+          <a class="btn" href="#dat">Gửi link phòng cần kiểm tra</a>
+          <a class="btn outline" href="#bao-cao-mau">Xem báo cáo mẫu</a>
+        </div>
+        <ul class="badges">
+          <li>Từ <span data-price="min">50.000đ</span>/phòng</li>
+          <li>Không môi giới, không nhận hoa hồng</li>
+          <li>Xác nhận qua tin nhắn fanpage</li>
+        </ul>
       </div>
       <div class="card sample">
-        <div class="muted"><b>Tin đăng nói vậy, thực tế ra sao?</b></div>
-        <div class="item"><span>Diện tích 20 m²</span><span class="tag bad">Thực tế ~16 m²</span></div>
-        <div class="item"><span>Giá thuê 3
+        <b class="muted">Tin đăng nói vậy, thực tế ra sao?</b>
+        <div class="sample-row"><span>Diện tích 20 m²</span><span class="tag bad">Thực tế ~16 m²</span></div>
+        <div class="sample-row"><span>Giá thuê 3.000.000đ</span><span class="tag good">Khớp</span></div>
+        <div class="sample-row"><span>Điện “giá nhà nước”</span><span class="tag bad">3.800đ/kWh</span></div>
+        <div class="sample-row"><span>Phí gửi xe</span><span class="tag warn">Tin đăng không ghi</span></div>
+        <div class="sample-row"><span>Dấu vết ngập nước</span><span class="tag good">Không thấy</span></div>
+        <div class="sample-row"><b>Tổng chi phí ước tính/tháng</b><b>≈ 3.700.000đ</b></div>
+        <p class="muted" style="margin-top:8px">Ví dụ minh họa, không phải phòng có thật.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="heading"><span class="label-top">Vì sao chọn RoomCheck</span><h2>Biết rõ phòng trước khi chuyển cọc</h2></div>
+      <div class="grid g4">
+        <article class="card"><div class="icon">📸</div><h3>Ảnh, video có ghi ngày</h3><p>Chụp đúng căn bạn chọn, không cắt ghép, ghi ngày giờ khảo sát.</p></article>
+        <article class="card"><div class="icon">🧾</div><h3>Biết trước tổng chi phí</h3><p>Tách tiền cọc, khoản trả ban đầu và chi phí hằng tháng.</p></article>
+        <article class="card"><div class="icon">🔍</div><h3>Kiểm cả điều tin đăng không nói</h3><p>Ngập nước, độ ồn, hẻm sâu, PCCC, công tơ điện và điều khoản cọc.</p></article>
+        <article class="card"><div class="icon">⚖️</div><h3>Cam kết 3 không</h3><p>Không dẫn khách. Không đàm phán hộ. Không nhận hoa hồng từ chủ trọ.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="heading"><span class="label-top">Nỗi lo khi thuê trọ từ xa</span><h2>Bạn có đang gặp những chuyện này?</h2><p>Tìm trọ qua các nhóm Facebook, Zalo thì nhanh, nhưng khó biết tin nào thật.</p></div>
+      <div class="grid g2">
+        <article class="card"><div class="icon">🖼️</div><h3>Phòng thật khác mô tả</h3><p>Ảnh đã chỉnh, chụp góc rộng hoặc dùng lại ảnh cũ.</p></article>
+        <article class="card"><div class="icon">💸</div><h3>Giá rẻ nhưng kèm nhiều phụ phí</h3><p>Tiền điện, phí quản lý, gửi xe và Wi-Fi có thể không được ghi trong tin.</p></article>
+        <article class="card"><div class="icon">🚌</div><h3>Lên thành phố xem phòng tốn kém</h3><p>Mất tiền xe, tiền ở tạm; phụ huynh có thể phải nghỉ việc để đi cùng.</p></article>
+        <article class="card"><div class="icon">⚠️</div><h3>Chuyển cọc trước thì sợ bị lừa</h3><p>Ảnh đẹp và giá rẻ không bảo đảm căn phòng có thật hay đúng như mô tả.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kiem-tra">
+    <div class="wrap">
+      <div class="heading"><span class="label-top">Tiêu chí khảo sát</span><h2>RoomCheck kiểm tra những gì?</h2><p>Mọi phòng được kiểm theo cùng một bộ tiêu chí để bạn dễ so sánh. Bạn có thể dặn thêm khi gửi link.</p></div>
+      <div class="grid g3">
+        <article class="card"><div class="icon">🏠</div><h3>Phòng và thiết bị</h3><ul class="check"><li>Đúng căn trong tin đăng</li><li>Đo diện tích bằng thước dây</li><li>Cửa, khóa, cửa sổ và độ thông thoáng</li><li>Ẩm mốc, thấm dột</li><li>Tình trạng thiết bị đi kèm</li></ul></article>
+        <article class="card"><div class="icon">💰</div><h3>Chi phí và hợp đồng</h3><ul class="check"><li>Giá thuê, tiền cọc, số tháng cọc</li><li>Giá điện, công tơ và giá nước</li><li>Gửi xe, Wi-Fi, rác, phí quản lý</li><li>Điều kiện trả cọc khi chuyển đi</li><li>Giờ giấc và quy định chung</li></ul></article>
+        <article class="card"><div class="icon">🌧️</div><h3>Khu vực xung quanh</h3><ul class="check"><li>Dấu vết ngập nước, hẻm sâu</li><li>Độ ồn lúc khảo sát</li><li>An ninh, camera và chỗ để xe</li><li>Lối thoát hiểm, bình chữa cháy</li><li>Khoảng cách đến trường</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="tom-tat-bao-cao">
+    <div class="wrap two">
+      <div>
+        <span class="label-top">Báo cáo mẫu</span><h2>Báo cáo của RoomCheck gồm những gì?</h2>
+        <ul class="check">
+          <li>Ảnh và video thực tế <b>có ghi ngày giờ chụp</b></li>
+          <li>Bảng đối chiếu từng điểm <b>khớp hoặc khác</b> so với tin đăng</li>
+          <li>Bảng kê <b>tiền cần chuẩn bị</b> và <b>chi phí mỗi tháng</b></li>
+          <li>Ghi rõ nguồn: tự quan sát, đo bằng thước hoặc chủ trọ cung cấp</li>
+          <li>Danh sách câu cần hỏi lại chủ trọ trước khi ký</li>
+        </ul>
+        <p class="muted" style="margin-top:16px">Báo cáo gửi qua Messenger, mở được trên điện thoại và chuyển ngay cho phụ huynh.</p>
+        <a class="btn" href="#bao-cao-mau">Mở báo cáo mẫu đầy đủ</a>
+      </div>
+      <div class="card">
+        <h3>Ví dụ: Đối chiếu tin đăng</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Hạng mục</th><th>Tin đăng</th><th>Thực tế</th></tr></thead>
+          <tbody>
+            <tr><td>Diện tích</td><td>20 m²</td><td><span class="tag bad">~16 m²</span></td></tr>
+            <tr><td>Giá thuê</td><td>3.000.000đ</td><td><span class="tag good">Khớp</span></td></tr>
+            <tr><td>Giá điện</td><td>“Giá nhà nước”</td><td><span class="tag bad">3.800đ/kWh</span></td></tr>
+            <tr><td>Độ ồn</td><td>“Yên tĩnh”</td><td><span class="tag warn">Cần xem thêm</span></td></tr>
+            <tr><td>Trả cọc</td><td>Không đề cập</td><td><span class="tag info">Chủ trọ nói “thương lượng”</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="heading"><span class="label-top">So sánh</span><h2>So với cách bạn đang làm</h2><p>Bảng này giúp bạn tự chọn cách phù hợp.</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tiêu chí</th><th>Tự lên xem</th><th>Nhờ người quen</th><th>Gọi video chủ trọ</th><th class="our">RoomCheck</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chi phí</th><td>Tiền xe, ở tạm</td><td>Miễn phí, phải nhờ vả</td><td>Miễn phí</td><td class="our"><span data-price="range">50.000–100.000đ</span>/phòng</td></tr>
+          <tr><th scope="row">Khách quan</th><td>Cao</td><td>Tùy người</td><td>Chủ trọ chọn góc quay</td><td class="our">Bên thứ ba, không nhận hoa hồng</td></tr>
+          <tr><th scope="row">Theo tiêu chí</th><td>Dễ bỏ sót</td><td>Dễ bỏ sót</td><td>Không cố định</td><td class="our">Cùng bộ tiêu chí cho mọi phòng</td></tr>
+          <tr><th scope="row">Bảng kê chi phí</th><td>Tự hỏi, tự ghi</td><td>Ít khi có</td><td>Chủ trọ tự nói</td><td class="our">Có, ghi nguồn từng khoản</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="quy-trinh">
+    <div class="wrap">
+      <div class="heading"><span class="label-top">Quy trình</span><h2>Kiểm tra phòng trong 4 bước</h2><p>Bạn chỉ thanh toán sau khi chủ trọ đồng ý cho khảo sát và lịch đã được xác nhận.</p></div>
+      <div class="grid g4 steps">
+        <article class="card step"><h3>Gửi link tin đăng</h3><p>Điền biểu mẫu, dán link và ghi những điểm muốn kiểm tra.</p></article>
+        <article class="card step"><h3>Xác nhận qua tin nhắn</h3><p>RoomCheck xác nhận đúng căn, hỏi rõ điểm cần kiểm tra, rồi báo lịch và phí.</p></article>
+        <article class="card step"><h3>Thanh toán</h3><p>Chuyển khoản hoặc quét QR sau khi lịch được xác nhận. Nếu lịch đổi, bạn được báo ngay.</p></article>
+        <article class="card step"><h3>Nhận báo cáo</h3><p>Nhận link báo cáo qua Messenger trong 24 giờ sau khảo sát.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bang-gia">
+    <div class="wrap">
+      <div class="heading"><span class="label-top">Bảng giá</span><h2>Bảng giá công khai</h2><p>Khoảng cách tính từ điểm xuất phát của RoomCheck. Gửi yêu cầu không mất phí; phí chính thức được báo qua tin nhắn fanpage.</p></div>
+      <div class="grid g3">
+        <article class="card pack">
+          <h3>1 phòng, dưới 5 km</h3><div class="muted">Gói lẻ, gần điểm xuất phát</div>
+          <div class="price"><span data-price="near">70.000đ</span> <small>/phòng</small></div>
+          <ul class="check"><li>Khảo sát theo bộ tiêu chí chung</li><li>Ảnh, video có ghi ngày giờ</li><li>Đối chiếu tin đăng, bảng kê chi phí</li><li>Báo cáo trong 24 giờ sau khảo sát</li></ul>
+          <a class="btn outline" href="#dat" data-pick="near">Chọn gói này</a>
+        </article>
+        <article class="card pack hot">
+          <span class="ribbon">Tiết kiệm nhất</span><h3>Từ 2 phòng cùng tuyến</h3><div class="muted">Kiểm tra các phòng gần nhau trong một chuyến</div>
+          <div class="price"><span data-price="combo">50.000đ</span> <small>/phòng</small></div>
+          <ul class="check"><li>Mọi quyền lợi của gói lẻ</li><li>Bảng so sánh các phòng cạnh nhau</li><li>Cùng bộ tiêu chí, dễ chọn căn phù hợp</li></ul>
+          <a class="btn" href="#dat" data-pick="combo">Chọn gói này</a>
+        </article>
+        <article class="card pack">
+          <h3>1 phòng, trên 5 km</h3><div class="muted">Gói lẻ, xa điểm xuất phát</div>
+          <div class="price"><span data-price="far">100.000đ</span> <small>/phòng</small></div>
+          <ul class="check"><li>Khảo sát theo bộ tiêu chí chung</li><li>Ảnh, video có ghi ngày giờ</li><li>Đối chiếu tin đăng, bảng kê chi phí</li><li>Báo cáo trong 24 giờ sau khảo sát</li></ul>
+          <a class="btn outline" href="#dat" data-pick="far">Chọn gói này</a>
+        </article>
+      </div>
+      <div class="note"><b>Điều khoản</b><ul>
+        <li>Chỉ thanh toán sau khi chủ trọ đồng ý và lịch đã được xác nhận.</li>
+        <li>Không khảo sát được đúng căn đã thỏa thuận: không thu phí hoặc hoàn phí.</li>
+        <li>Báo cáo ghi sai: sửa miễn phí.</li>
+        <li>Không gom được tuyến: báo giá từng phòng để bạn đồng ý trước.</li>
+        <li>Báo cáo phản ánh hiện trạng lúc khảo sát, không thay thế hợp đồng thuê.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="dat">
+    <div class="wrap form-grid">
+      <div class="side">
+        <span class="label-top">Gửi yêu cầu</span><h2>Gửi link phòng cần kiểm tra</h2>
+        <p>Điền biểu mẫu trong khoảng 1 phút. Fanpage RoomCheck sẽ trả lời tin nhắn của bạn <b>trong vòng 2 giờ (8:00–21:00)</b> để:</p>
+        <div class="card"><ul class="check"><li>Xác nhận đúng căn phòng bạn gửi</li><li>Hỏi rõ những điểm bạn muốn kiểm tra và báo phí</li><li>Chốt lịch khảo sát và báo ngay nếu lịch thay đổi</li></ul></div>
+        <div class="card">
+          <p>Muốn hỏi trước khi gửi? Nhắn tin cho fanpage RoomCheck:</p>
+          <a class="btn chat" id="chat-link" href="https://www.messenger.com/t/1446462258558369" target="_blank" rel="noopener noreferrer">💬 Nhắn tin fanpage</a>
+          <p class="muted" style="margin-top:12px">Không vào được chat? <a id="fanpage-link" href="https://www.facebook.com/profile.php?id=61597126332524" target="_blank" rel="noopener noreferrer">Mở fanpage RoomCheck</a> rồi chọn <b>Nhắn tin</b>.</p>
+        </div>
+      </div>
+
+      <div class="card form-panel">
+        <noscript><p>Hãy bật JavaScript để dùng biểu mẫu hoặc nhắn trực tiếp bằng nút “Nhắn tin fanpage”.</p></noscript>
+        <form id="request-form" novalidate hidden>
+          <div class="error" id="form-error" role="alert" tabindex="-1" hidden></div>
+          <div class="fields">
+            <div class="field"><label class="field-title" for="name">Họ tên <span class="required">*</span></label><input id="name" type="text" required maxlength="100" autocomplete="name" placeholder="Nguyễn Văn A"></div>
+            <div class="field"><label class="field-title" for="phone">Số điện thoại <span class="required">*</span></label><input id="phone" type="tel" required maxlength="24" inputmode="tel" autocomplete="tel" placeholder="0901234567"></div>
+          </div>
+          <div class="fields">
+            <div class="field"><label class="field-title" for="who">Bạn là</label><select id="who"><option>Tân sinh viên, đang ở tỉnh</option><option>Sinh viên ở TP.HCM, cần chuyển trọ</option><option>Phụ huynh tìm phòng cho con</option><option>Khác</option></select></div>
+            <div class="field"><label class="field-title" for="area">Khu vực phòng</label><select id="area"><option>Quận 7 cũ</option><option>TP. Thủ Đức</option><option>Khu vực khác</option></select></div>
+          </div>
+          <div class="field">
+            <label class="field-title" for="first-link">Link tin đăng <span class="required">*</span> <span class="muted">(tối đa 5 phòng)</span></label>
+            <div id="links"></div>
+            <button class="add" id="add-link" type="button">+ Thêm phòng khác</button>
+          </div>
+          <div class="fields">
+            <div class="field"><label class="field-title" for="distance">Khoảng cách</label><select id="distance"><option value="near">Dưới 5 km</option><option value="far">Trên 5 km</option><option value="unknown">Chưa rõ, nhờ RoomCheck báo</option></select></div>
+            <div class="field"><label class="field-title" for="deadline">Cần báo cáo trước ngày</label><input id="deadline" type="date"></div>
+          </div>
+          <div class="field"><label class="check-label"><input id="same-route" type="checkbox"><span>Các phòng gần nhau, kiểm tra được trong một chuyến (từ 2 phòng)</span></label></div>
+          <div class="estimate" id="estimate" aria-live="polite"></div>
+          <div class="field">
+            <span class="field-title" id="interest-title">Bạn quan tâm nhất <span class="muted">(chọn nhiều)</span></span>
+            <div class="chips" role="group" aria-labelledby="interest-title">
+              <label><input type="checkbox" name="interest" value="Ảnh có đúng phòng không">Ảnh có đúng phòng không</label>
+              <label><input type="checkbox" name="interest" value="Tổng chi phí mỗi tháng">Tổng chi phí mỗi tháng</label>
+              <label><input type="checkbox" name="interest" value="Ngập nước, tiếng ồn">Ngập nước, tiếng ồn</label>
+              <label><input type="checkbox" name="interest" value="An ninh, PCCC">An ninh, PCCC</label>
+              <label><input type="checkbox" name="interest" value="Điều khoản đặt cọc">Điều khoản đặt cọc</label>
+            </div>
+          </div>
+          <div class="field"><label class="field-title" for="note">Dặn thêm</label><textarea id="note" maxlength="1500" placeholder="VD: Mình học UFM cơ sở Quận 7, cần phòng có chỗ nấu ăn, ngân sách tối đa 3,5 triệu…"></textarea></div>
+          <div class="field">
+            <label class="check-label"><input id="consent" type="checkbox" required><span>Tôi đồng ý cho RoomCheck dùng họ tên, số điện thoại và link phòng để liên hệ và thực hiện yêu cầu này.</span></label>
+            <a class="muted" href="#chinh-sach">Xem chính sách bảo mật</a>
+          </div>
+          <button class="btn" style="width:100%" type="submit">Gửi yêu cầu</button>
+        </form>
+
+        <div id="done" hidden>
+          <h3 id="done-title" tabindex="-1">📨 Còn 1 bước nữa: dán và gửi tin nhắn</h3>
+          <p class="tip">Website chưa gửi yêu cầu cho RoomCheck. Hãy sao chép nội dung bên dưới, dán vào cuộc trò chuyện và bấm <b>Gửi</b> trong Messenger. Nếu Messenger không tự mở, bấm <b>Mở Messenger</b>.</p>
+          <label class="field-title" for="message">Nội dung yêu cầu</label>
+          <textarea class="message" id="message" readonly spellcheck="false"></textarea>
+          <div class="row">
+            <button class="btn outline" id="copy-message" type="button">📋 Sao chép nội dung</button>
+            <a class="btn chat" data-chat href="https://www.messenger.com/t/1446462258558369" target="_blank" rel="noopener noreferrer">💬 Mở Messenger</a>
+            <button class="btn outline" id="again" type="button">Gửi yêu cầu khác</button>
+          </div>
+          <p class="muted" id="copy-status" role="status" style="margin-top:12px"></p>
+          <p class="muted">Không mở được cuộc trò chuyện? <a data-fanpage href="https://www.facebook.com/profile.php?id=61597126332524" target="_blank" rel="noopener noreferrer">Mở fanpage RoomCheck</a> rồi chọn <b>Nhắn tin</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hoi-dap">
+    <div class="wrap">
+      <div class="heading"><span class="label-top">Hỏi đáp</span><h2>Câu hỏi thường gặp</h2></div>
+      <div class="faq">
+        <details><summary>RoomCheck có phải môi giới không?</summary><p>Không. RoomCheck chỉ khảo sát và cung cấp thông tin về đúng căn bạn chọn; không dẫn khách, không đàm phán giá, không nhận hoa hồng.</p></details>
+        <details><summary>Khi nào tôi phải thanh toán?</summary><p>Gửi yêu cầu không mất phí. Bạn chỉ thanh toán sau khi chủ trọ đồng ý cho khảo sát và lịch đã được xác nhận qua tin nhắn fanpage.</p></details>
+        <details><summary>Nếu lịch khảo sát thay đổi thì sao?</summary><p>RoomCheck báo qua Messenger và đề xuất giờ mới. Nếu bạn không đồng ý lịch mới, RoomCheck hoàn phí.</p></details>
+        <details><summary>Chủ trọ không cho vào xem thì sao?</summary><p>Nếu không khảo sát được đúng căn đã thỏa thuận, RoomCheck không thu phí hoặc hoàn phí.</p></details>
+        <details><summary>Bao lâu có báo cáo?</summary><p>Trong 24 giờ sau buổi khảo sát, gửi dạng link qua Messenger.</p></details>
+        <details><summary>Sao biết thông tin nào RoomCheck tự kiểm tra?</summary><p>Mỗi dòng ghi rõ nguồn: “Tự quan sát”, “Đo bằng thước dây” hoặc “Chủ trọ cung cấp”. Thông tin chưa kiểm được nằm ở mục “Cần hỏi lại chủ trọ”.</p></details>
+        <details><summary>Báo cáo có bảo đảm tôi không bị lừa?</summary><p>Không. Báo cáo phản ánh hiện trạng lúc khảo sát, không thay hợp đồng. Bạn vẫn nên đặt cọc khi có biên nhận ghi rõ điều kiện trả cọc.</p></details>
+        <details><summary>Thông tin cá nhân của tôi dùng thế nào?</summary><p>Chỉ để liên hệ và thực hiện yêu cầu. Xem <a href="#chinh-sach">chính sách bảo mật</a>.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="bao-cao-mau" class="report-page" data-page="report" hidden>
+  <div class="wrap"><article class="card report">
+    <div class="report-top">
+      <h1>Báo cáo kiểm tra phòng #RC-0001</h1>
+      <p class="tip">⚠️ Báo cáo minh họa. Phòng, địa chỉ và số liệu không có thật.</p>
+      <div class="muted">Khu vực: gần cơ sở UFM, Quận 7 cũ · Gói: 1 phòng, dưới 5 km</div>
+      <div class="muted">Khảo sát lúc <b>14:20, 10/12/2026</b> · Người khảo sát: cộng tác viên RoomCheck</div>
+    </div>
+    <div class="verdict"><h3>Kết luận nhanh: Nên cân nhắc</h3><p>Đúng căn trong tin đăng, nền cao, không thấy dấu vết ngập. Diện tích thực khoảng <b>16 m²</b> thay vì 20 m²; giá điện <b>3.800đ/kWh</b>. Tổng chi phí khoảng <b>3,7 triệu/tháng</b>, cao hơn giá thuê 700.000đ. Nên hỏi lại 3 điểm ở mục 5 trước khi đặt cọc.</p></div>
+
+    <h2>1. Ảnh và video thực tế</h2>
+    <p class="muted">Khi khảo sát thật, RoomCheck ghi giờ chụp và gửi kèm video qua Messenger. Các ô dưới đây chỉ minh họa bố cục.</p>
+    <div class="photos">
+      <figure><div class="image" aria-hidden="true">🛏️</div><figcaption>Toàn cảnh phòng · 14:21</figcaption></figure>
+      <figure><div class="image" aria-hidden="true">🚿</div><figcaption>Nhà vệ sinh · 14:23</figcaption></figure>
+      <figure><div class="image" aria-hidden="true">⚡</div><figcaption>Công tơ điện riêng · 14:26</figcaption></figure>
+      <figure><div class="image" aria-hidden="true">🧯</div><figcaption>Bình chữa cháy hành lang · 14:29</figcaption></figure>
+      <figure><div class="image" aria-hidden="true">🎥</div><figcaption>Video lối vào hẻm · 14:32</figcaption></figure>
+      <figure><div class="image" aria-hidden="true">🛵</div><figcaption>Chỗ để xe · 14:35</figcaption></figure>
+    </div>
+
+    <h2>2. Đối chiếu với tin đăng</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Hạng mục</th><th>Tin đăng</th><th>Thực tế</th><th>Kết luận</th></tr></thead>
+      <tbody>
+        <tr><td>Ảnh</td><td>5 ảnh</td><td>Đúng căn, ảnh chụp trước khi sơn lại<span class="source">Tự quan sát</span></td><td><span class="tag good">Khớp</span></td></tr>
+        <tr><td>Diện tích</td><td>20 m²</td><td>Khoảng 16 m², kể cả gác<span class="source">Đo bằng thước dây</span></td><td><span class="tag bad">Khác</span></td></tr>
+        <tr><td>Giá thuê</td><td>3.000.000đ</td><td>3.000.000đ/tháng<span class="source">Chủ trọ cung cấp</span></td><td><span class="tag good">Khớp</span></td></tr>
+        <tr><td>Giá điện</td><td>“Giá nhà nước”</td><td>3.800đ/kWh, công tơ riêng<span class="source">Chủ trọ cung cấp; đã xem công tơ</span></td><td><span class="tag bad">Khác</span></td></tr>
+        <tr><td>Phí gửi xe</td><td>Không ghi</td><td>100.000đ/xe/tháng<span class="source">Chủ trọ cung cấp</span></td><td><span class="tag warn">Tin đăng không ghi</span></td></tr>
+        <tr><td>Ngập nước</td><td>Không đề cập</td><td>Không thấy vệt nước, nền cao hơn hẻm khoảng 30 cm<span class="source">Tự quan sát</span></td><td><span class="tag good">Không thấy dấu vết</span></td></tr>
+        <tr><td>Độ ồn</td><td>“Yên tĩnh”</td><td>Gần quán ăn, ồn vừa lúc 14 giờ; chưa xem buổi tối<span class="source">Tự quan sát</span></td><td><span class="tag warn">Cần xem thêm</span></td></tr>
+        <tr><td>PCCC</td><td>Không đề cập</td><td>Có bình chữa cháy ở hành lang và lối thoát phía sau<span class="source">Tự quan sát</span></td><td><span class="tag info">Có ghi nhận</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>3. Bảng kê chi phí</h2>
+    <div class="grid g2">
+      <div><h3>Chuẩn bị khi nhận phòng</h3><div class="table-wrap"><table><tbody>
+        <tr><td>Tiền cọc (1 tháng)</td><td class="money">3.000.000đ</td></tr>
+        <tr><td>Tiền thuê tháng đầu</td><td class="money">3.000.000đ</td></tr>
+        <tr class="total"><td>Tổng</td><td class="money">6.000.000đ</td></tr>
+      </tbody></table></div></div>
+      <div><h3>Ước tính mỗi tháng</h3><div class="table-wrap"><table><tbody>
+        <tr><td>Tiền thuê</td><td class="money">3.000.000đ</td></tr>
+        <tr><td>Điện (~100 kWh × 3.800đ)</td><td class="money">380.000đ</td></tr>
+        <tr><td>Nước</td><td class="money">100.000đ</td></tr>
+        <tr><td>Gửi xe</td><td class="money">100.000đ</td></tr>
+        <tr><td>Wi-Fi và rác</td><td class="money">120.000đ</td></tr>
+        <tr class="total"><td>Tổng</td><td class="money">≈ 3.700.000đ</td></tr>
+      </tbody></table></div></div>
+    </div>
+
+    <h2>4. An toàn và khu vực xung quanh</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Tiêu chí</th><th>Ghi nhận khi khảo sát</th></tr></thead>
+      <tbody>
+        <tr><td>Bình chữa cháy, lối thoát</td><td>Có 1 bình ở hành lang; lối thoát phía sau không bị chặn lúc khảo sát.</td></tr>
+        <tr><td>Ẩm mốc, thấm dột</td><td>Chưa thấy; tường mới sơn lại, cần xem góc trần sau mưa.</td></tr>
+        <tr><td>Ngập nước</td><td>Không thấy dấu vết; nền cao hơn hẻm khoảng 30 cm.</td></tr>
+        <tr><td>Tiếng ồn</td><td>Gần quán ăn, ồn vừa lúc khảo sát; nên hỏi thêm về buổi tối.</td></tr>
+        <tr><td>Chỗ để xe, an ninh</td><td>Để xe tầng trệt, cổng có khóa.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>5. Cần hỏi lại chủ trọ</h2>
+    <ul class="check">
+      <li>Chuyển đi trước hạn có được trả cọc không? Chủ trọ nói “thương lượng”, chưa có văn bản.</li>
+      <li>Giá điện 3.800đ/kWh có ghi vào hợp đồng không?</li>
+      <li>Mấy giờ đóng cổng? Có tính phí khi có khách đến chơi không?</li>
+    </ul>
+    <p class="disclaimer"><b>Phạm vi báo cáo:</b> Báo cáo phản ánh hiện trạng lúc khảo sát, không thay hợp đồng thuê. RoomCheck không dẫn khách, không đàm phán hộ, không nhận hoa hồng và không giữ tiền cọc. Bạn vẫn nên đặt cọc khi có biên nhận ghi rõ điều kiện trả cọc.</p>
+    <div class="row no-print">
+      <a class="btn" href="#dat">Gửi link phòng của bạn</a>
+      <a class="btn outline" href="#bang-gia">Xem bảng giá</a>
+      <button class="btn outline" id="print-report" type="button">In / lưu PDF</button>
+    </div>
+  </article></div>
+</main>
+
+<main id="chinh-sach" class="section" data-page="policy" hidden>
+  <div class="wrap"><article class="policy">
+    <h1>Chính sách bảo mật và điều khoản</h1>
+    <p class="muted">Bản thử nghiệm · Cập nhật 12/2026</p>
+    <h2>1. Thông tin RoomCheck nhận</h2>
+    <p>Họ tên, số điện thoại, link tin đăng, khu vực, khoảng cách, ngày cần báo cáo, những điểm bạn quan tâm và ghi chú bạn tự nhập. Website không tự lưu hoặc gửi dữ liệu biểu mẫu đến RoomCheck. Nội dung chỉ đến RoomCheck khi bạn tự gửi tin nhắn qua Messenger.</p>
+    <h2>2. Mục đích sử dụng</h2>
+    <p>Chỉ để liên hệ, xác nhận đúng căn phòng, hỏi rõ điểm cần kiểm tra, sắp xếp lịch khảo sát và gửi báo cáo. RoomCheck không chia sẻ thông tin cho chủ trọ hay bên thứ ba khi chưa có sự đồng ý của bạn.</p>
+    <h2>3. Lưu trữ</h2>
+    <p>Chỉ nhóm phụ trách của RoomCheck xem tin nhắn bạn gửi đến Trang. Yêu cầu đã hoàn thành được lưu tối đa 12 tháng để đối chiếu khi có khiếu nại, sau đó xóa.</p>
+    <h2>4. Quyền của bạn</h2>
+    <p>Bạn có thể yêu cầu xem, sửa hoặc xóa thông tin bằng cách <a data-chat href="https://www.messenger.com/t/1446462258558369" target="_blank" rel="noopener noreferrer">nhắn tin cho fanpage RoomCheck</a>.</p>
+    <h2>5. Phạm vi dịch vụ</h2>
+    <p>RoomCheck khảo sát và cung cấp thông tin, không dẫn khách, không đàm phán hộ, không nhận hoa hồng từ chủ trọ và không giữ tiền cọc. Báo cáo phản ánh hiện trạng lúc khảo sát, không thay hợp đồng thuê.</p>
+    <h2>6. Thanh toán, đổi lịch và hoàn phí</h2>
+    <ul><li>Gửi yêu cầu không mất phí. Bạn chỉ thanh toán sau khi chủ trọ đồng ý và lịch đã được xác nhận.</li><li>Nếu lịch thay đổi, RoomCheck báo qua Messenger và đề xuất thời gian mới.</li><li>Không khảo sát được đúng căn đã thỏa thuận: không thu phí hoặc hoàn phí.</li><li>Báo cáo ghi sai: sửa miễn phí.</li></ul>
+    <a class="btn" href="#dat">Quay lại gửi yêu cầu</a>
+  </article></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="logo" href="#trang-chu"><span class="logo-mark" aria-hidden="true">✓</span>Room<b>Check</b></a><p>Dự án khởi nghiệp của sinh viên Trường Đại học Tài chính – Marketing. Bản thử nghiệm, chưa phải doanh nghiệp đã đăng ký.</p></div>
+      <div><h3>Liên hệ</h3><ul>
+        <li>Fanpage: <a data-fanpage href="https://www.facebook.com/profile.php?id=61597126332524" target="_blank" rel="noopener noreferrer">RoomCheck</a></li>
+        <li>Nhắn tin: <a data-chat href="https://www.messenger.com/t/1446462258558369" target="_blank" rel="noopener noreferrer">Messenger</a></li>
+        <li>Phản hồi trong vòng 2 giờ (8:00–21:00)</li>
+      </ul></div>
+      <div><h3>Thông tin</h3><ul>
+        <li><a href="#bao-cao-mau">Báo cáo mẫu</a></li>
+        <li><a href="#bang-gia">Bảng giá</a></li>
+        <li><a href="#chinh-sach">Chính sách bảo mật</a></li>
+      </ul></div>
+    </div>
+    <div class="copyright">© <span id="year">2026</span> RoomCheck. Không môi giới, không nhận hoa hồng từ chủ trọ.</div>
+  </div>
+</footer>
+
+<a class="float-chat" data-chat href="https://www.messenger.com/t/1446462258558369" target="_blank" rel="noopener noreferrer" aria-label="Nhắn tin cho fanpage RoomCheck"><span aria-hidden="true">💬</span></a>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+
+  // Các nút dùng cùng link với nút "Nhắn tin fanpage" ở mục Gửi yêu cầu.
+  const messenger = $("chat-link").href;
+  const fanpage = $("fanpage-link").href;
+  all("[data-chat]").forEach(link => { link.href = messenger; });
+  all("[data-fanpage]").forEach(link => { link.href = fanpage; });
+
+  const PRICE = { near: 70000, far: 100000, combo: 50000 };
+  const fmt = n => n.toLocaleString("vi-VN") + "đ";
+  const min = Math.min(...Object.values(PRICE));
+  const max = Math.max(...Object.values(PRICE));
+  const priceText = {
+    near: fmt(PRICE.near), far: fmt(PRICE.far), combo: fmt(PRICE.combo),
+    min: fmt(min), range: min.toLocaleString("vi-VN") + "–" + fmt(max)
+  };
+  all("[data-price]").forEach(el => { el.textContent = priceText[el.dataset.price]; });
+  $("year").textContent = new Date().getFullYear();
+
+  const nav = $("nav");
+  const menu = $("menu");
+
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+  }
+
+  menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+
+  function showPage() {
+    const hash = location.hash.slice(1);
+    const page = hash === "bao-cao-mau" ? "report" : hash === "chinh-sach" ? "policy" : "home";
+    all("[data-page]").forEach(el => { el.hidden = el.dataset.page !== page; });
+    setMenu(false);
+    const target = hash ? $(hash) : null;
+    if (hash === "trang-chu" || !target) window.scrollTo(0, 0);
+    else if (target.getClientRects().length) requestAnimationFrame(() => target.scrollIntoView());
+  }
+
+  window.addEventListener("hashchange", showPage);
+  showPage();
+  $("print-report").addEventListener("click", () => window.print());
+
+  const form = $("request-form");
+  const linkBox = $("links");
+  const linkInputs = () => Array.from(linkBox.querySelectorAll("input"));
+  const rawLinks = () => linkInputs().map(input => input.value.trim()).filter(Boolean);
+  const maxLinks = 5;
+
+  function normalizeLink(value) {
+    if (/\s/.test(value)) return null;
+    try {
+      const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(value);
+      const url = new URL(hasScheme ? value : "https://" + value);
+      if (!["http:", "https:"].includes(url.protocol)) return null;
+      if (!url.hostname.includes(".") || url.username || url.password) return null;
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
+  function calculate(count = rawLinks().length) {
+    const distance = $("distance").value;
+    const wantsCombo = $("same-route").checked;
+    const combo = wantsCombo && count >= 2;
+    const unit = combo ? PRICE.combo : distance === "far" ? PRICE.far : PRICE.near;
+    const description = combo ? "gói từ 2 phòng cùng tuyến"
+      : distance === "far" ? "phòng lẻ, trên 5 km"
+      : distance === "near" ? "phòng lẻ, dưới 5 km"
+      : "tạm tính theo giá dưới 5 km";
+    const quantity = Math.max(count, 1);
+    const total = (distance === "unknown" && !combo ? "từ " : "") + fmt(unit * quantity);
+    $("estimate").textContent =
+      "Phí tạm tính: " + total + " · " + quantity + " phòng × " + fmt(unit) +
+      " (" + description + "). " +
+      (wantsCombo && count < 2 ? "Giá cùng tuyến áp dụng khi có từ 2 phòng. " : "") +
+      "Chưa cần thanh toán. RoomCheck sẽ báo phí chính thức qua Messenger.";
+    return { total, description };
+  }
+
+  function refreshLinks() {
+    linkInputs().forEach((input, index) => {
+      input.placeholder = "Phòng " + (index + 1) + ": https://www.facebook.com/…";
+      input.setAttribute("aria-label", "Link tin đăng phòng " + (index + 1));
+      const remove = input.parentElement.querySelector("button");
+      if (remove) remove.setAttribute("aria-label", "Xóa link phòng " + (index + 1));
+    });
+    $("add-link").hidden = linkInputs().length >= maxLinks;
+    calculate();
+  }
+
+  function addLink(focus = false) {
+    const count = linkInputs().length;
+    if (count >= maxLinks) return;
+
+    const row = document.createElement("div");
+    row.className = "link-row";
+
+    const input = document.createElement("input");
+    input.type = "url";
+    input.inputMode = "url";
+    input.autocomplete = "off";
+    input.maxLength = 2048;
+    if (count === 0) input.id = "first-link";
+    input.addEventListener("input", () => calculate());
+    row.append(input);
+
+    if (count > 0) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "remove";
+      remove.textContent = "×";
+      remove.addEventListener("click", () => {
+        row.remove();
+        refreshLinks();
+        $("add-link").focus();
+      });
+      row.append(remove);
+    }
+
+    linkBox.append(row);
+    refreshLinks();
+    if (focus) input.focus();
+  }
+
+  $("add-link").addEventListener("click", () => addLink(true));
+  $("distance").addEventListener("change", () => calculate());
+  $("same-route").addEventListener("change", () => calculate());
+
+  all("[data-pick]").forEach(link => {
+    link.addEventListener("click", () => {
+      const pack = link.dataset.pick;
+      $("same-route").checked = pack === "combo";
+      if (pack !== "combo") $("distance").value = pack;
+      calculate();
+    });
+  });
+
+  const pad = n => String(n).padStart(2, "0");
+  const localDate = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  $("deadline").min = localDate(new Date());
+
+  function showError(text) {
+    const box = $("form-error");
+    box.textContent = text;
+    box.hidden = !text;
+    if (text) box.focus();
+  }
+
+  function requestId() {
+    const date = localDate(new Date()).replace(/-/g, "").slice(2);
+    const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return "RC-" + date + "-" + suffix;
+  }
+
+  async function copyMessage() {
+    const field = $("message");
+    const status = $("copy-status");
+    const text = field.value;
+    if (!text) return;
+
+    try {
+      if (window.isSecureContext && navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        if (field.value === text) status.textContent = "Đã sao chép. Bạn có thể dán nội dung vào Messenger.";
+        return;
+      }
+    } catch {
+      // Nếu trình duyệt chặn clipboard, thử cách sao chép dự phòng.
+    }
+
+    if ($("done").hidden || field.value !== text) return;
+    field.focus();
+    field.select();
+    try {
+      if (document.execCommand("copy")) {
+        status.textContent = "Đã sao chép. Bạn có thể dán nội dung vào Messenger.";
+        return;
+      }
+    } catch {
+      // Nội dung vẫn có thể được sao chép thủ công.
+    }
+    status.textContent = "Không sao chép tự động được. Hãy chọn nội dung trong ô rồi dùng lệnh Sao chép.";
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = $("name").value.trim();
+    const phone = $("phone").value.trim().replace(/[\s.()-]/g, "").replace(/^(?:\+84|84)(?=\d{9}$)/, "0");
+    const links = rawLinks().map(normalizeLink);
+    const deadlineField = $("deadline");
+    const deadline = deadlineField.value;
+
+    if (name.length < 2) return showError("Bạn chưa điền họ tên.");
+    if (!/^0[35789]\d{8}$/.test(phone)) return showError("Số điện thoại cần 10 chữ số, ví dụ: 0901234567.");
+    if (!links.length) return showError("Bạn chưa dán link tin đăng nào.");
+    if (links.some(link => !link)) return showError("Có link tin đăng chưa đúng. Bạn hãy sao chép lại đường dẫn từ bài đăng.");
+    if (deadlineField.validity.badInput || (deadline && deadline < localDate(new Date()))) {
+      return showError("Vui lòng chọn ngày cần báo cáo từ hôm nay trở đi.");
+    }
+    if (!$("consent").checked) return showError("Bạn cần đồng ý cho RoomCheck dùng thông tin để liên hệ.");
+    showError("");
+
+    const quote = calculate(links.length);
+    const distance = $("distance");
+    const interests = all('input[name="interest"]:checked').map(input => input.value);
+
+    $("message").value = [
+      "[ROOMCHECK] YÊU CẦU KIỂM TRA PHÒNG – Mã " + requestId(),
+      "Họ tên: " + name,
+      "SĐT: " + phone,
+      "Tôi là: " + $("who").value,
+      "Khu vực: " + $("area").value,
+      "Số phòng: " + links.length,
+      ...links.map((link, index) => (index + 1) + ". " + link),
+      "Khoảng cách: " + distance.options[distance.selectedIndex].text,
+      "Cùng tuyến: " + ($("same-route").checked ? "Có" : "Không"),
+      "Cần báo cáo trước ngày: " + (deadline ? deadline.split("-").reverse().join("/") : "Chưa chọn"),
+      "Quan tâm: " + (interests.join(", ") || "Không chọn"),
+      "Dặn thêm: " + ($("note").value.trim() || "Không"),
+      "Phí tạm tính: " + quote.total + " (" + quote.description + ")"
+    ].join("\n");
+
+    $("copy-status").textContent = "";
+    form.hidden = true;
+    $("done").hidden = false;
+    $("done-title").focus();
+
+    copyMessage();
+    window.open(messenger, "_blank", "noopener,noreferrer");
+  });
+
+  $("copy-message").addEventListener("click", copyMessage);
+  $("again").addEventListener("click", () => {
+    form.reset();
+    showError("");
+    $("message").value = "";
+    $("copy-status").textContent = "";
+    $("done").hidden = true;
+    form.hidden = false;
+    linkBox.replaceChildren();
+    $("deadline").min = localDate(new Date());
+    addLink();
+    $("name").focus();
+  });
+
+  addLink();
+  form.hidden = false;
+})();
+</script>
+</body>
+</html>
