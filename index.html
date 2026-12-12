@@ -810,5 +810,31 @@ textarea.message {min-height:220px;margin-bottom:12px;background:#0f172a;color:#
   form.hidden = false;
 })();
 </script>
-</body>
+<script>
+(function () {
+  var NS = "roomcheck-nhom13";
+  var API = "https://abacus.jasoncameron.dev";
+  function hit(key) {
+    try { fetch(API + "/hit/" + NS + "/" + key, { mode: "cors" }).catch(function () {}); } catch (e) {}
+  }
+  var d = new Date();
+  var day = d.getFullYear() + "-" +
+            String(d.getMonth() + 1).padStart(2, "0") + "-" +
+            String(d.getDate()).padStart(2, "0");
+  hit("visits");
+  hit("d-" + day);
+  var seen = false;
+  try {
+    seen = localStorage.getItem("rc_seen") === "1";
+    localStorage.setItem("rc_seen", "1");
+  } catch (e) {}
+  if (!seen) hit("unique");
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(
+      'a[href*="#dat"], a[href*="facebook.com"], a[href*="messenger.com"], a[href*="m.me"]'
+    );
+    if (a) hit("cta");
+  });
+})();
+</script></body>
 </html>
